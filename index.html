@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Riteek Kanojiya – Senior DevOps Engineer</title>
+  <meta name="description" content="Senior DevOps Engineer — AWS, EKS, Kubernetes, Terraform, Jenkins, CI/CD. Java &amp; Node.js build and deploy pipelines." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #0f172a;
+      --card: rgba(255,255,255,0.04);
+      --card-border: rgba(148,163,184,0.15);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --chip: rgba(56,189,248,0.12);
+      --chip-border: rgba(56,189,248,0.35);
+    }
+    html.light {
+      --bg: #f8fafc;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --chip: rgba(2,132,199,0.08);
+      --chip-border: rgba(2,132,199,0.30);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(56,189,248,0.15), transparent 60%),
+        radial-gradient(900px 500px at 90% -5%, rgba(167,139,250,0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { font-weight: 800; letter-spacing: .3px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { color: var(--muted); font-weight: 500; font-size: 14px; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      background: transparent; color: var(--muted); border: 1px solid var(--card-border);
+      padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    }
+    .theme-btn:hover { color: var(--text); }
+
+    /* Hero */
+    header.hero { padding: 80px 0 40px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--chip); border: 1px solid var(--chip-border);
+      color: var(--accent); font-size: 13px; font-weight: 600;
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.15); }
+    h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.08; margin: 18px 0 8px; letter-spacing: -0.02em; font-weight: 800; }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .tagline { color: var(--muted); font-size: 18px; max-width: 720px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--card-border); color: var(--text); background: var(--card);
+      transition: transform .05s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: none; color: #0b1020;
+    }
+    .btn.primary:hover { filter: brightness(1.08); }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--card-border); }
+    .section-title { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+    .section-head { font-size: clamp(24px, 3vw, 32px); margin: 6px 0 24px; letter-spacing: -0.01em; font-weight: 700; }
+
+    /* About */
+    .about p { color: var(--muted); font-size: 17px; max-width: 820px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+    .kpi { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; }
+    .kpi .num { font-size: 26px; font-weight: 800; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .kpi .lbl { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 720px) { .skills-grid { grid-template-columns: 1fr; } }
+    .skill-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; }
+    .skill-card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); letter-spacing: .4px; text-transform: uppercase; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 13px; padding: 5px 10px; border-radius: 999px;
+      background: var(--chip); border: 1px solid var(--chip-border); color: var(--text);
+    }
+
+    /* Experience */
+    .exp-item { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px; margin-bottom: 14px; }
+    .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline; }
+    .exp-head h3 { margin: 0; font-size: 18px; }
+    .exp-head .meta { color: var(--muted); font-size: 14px; }
+    .exp-role { color: var(--accent-2); font-weight: 600; font-size: 14px; margin: 4px 0 12px; }
+    .exp-item ul { padding-left: 20px; margin: 0; color: var(--muted); }
+    .exp-item li { margin: 6px 0; }
+    .exp-item li strong { color: var(--text); }
+
+    /* Projects */
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .proj-grid { grid-template-columns: 1fr; } }
+    .proj {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px;
+      position: relative; overflow: hidden; transition: transform .15s ease, border-color .2s ease;
+    }
+    .proj:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .proj .icon { font-size: 22px; margin-bottom: 10px; }
+    .proj h3 { margin: 0 0 6px; font-size: 17px; }
+    .proj p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    .proj .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .proj .tags span {
+      font-size: 12px; padding: 3px 8px; border-radius: 6px;
+      background: rgba(148,163,184,0.1); color: var(--muted); border: 1px solid var(--card-border);
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+      padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .contact-card h3 { margin: 0 0 6px; font-size: 22px; }
+    .contact-card p { color: var(--muted); margin: 0; }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; text-align: center; border-top: 1px solid var(--card-border); }
+
+    /* Icons (inline SVG sized) */
+    svg.ic { width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="brand">Riteek<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">Theme</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="eyebrow"><span class="dot"></span> Open to senior DevOps / Platform roles</span>
+    <h1>Hi, I’m <span class="grad">Riteek Kanojiya</span>.<br/>I build reliable EKS platforms &amp; CI/CD at scale.</h1>
+    <p class="tagline">Senior DevOps Engineer with 4 years architecting AWS infrastructure, Amazon EKS clusters, and Jenkins SDKs that ship Java (Spring Boot) and Node.js / React applications safely to production.</p>
+    <div class="cta">
+      <a class="btn primary" href="Riteek_Kanojiya_Resume.pdf" download>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Resume (PDF)
+      </a>
+      <a class="btn" href="mailto:kanojiyark2530@gmail.com">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email me
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/riteek-kanojiya" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5.001A2.5 2.5 0 0 1 4.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21H17v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" href="https://github.com/riteek-kanojiya" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="container">
+    <div class="section-title">About</div>
+    <h2 class="section-head">Platform engineer who likes sharp edges smoothed over</h2>
+    <p>I enjoy the slice of work where infrastructure, application delivery, and developer experience meet. At Avizva I architected a Jenkins SDK that now provisions 600+ pipelines across 15+ teams, built production Amazon EKS clusters end-to-end, and stood up the observability, security and GitOps guardrails that let engineers ship Java and Node.js services with confidence. I care about short feedback loops, self-serve platforms, and making on-call a boring shift.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="num">4 yrs</div><div class="lbl">DevOps / Platform</div></div>
+      <div class="kpi"><div class="num">60+</div><div class="lbl">Microservices on EKS</div></div>
+      <div class="kpi"><div class="num">600+</div><div class="lbl">Jenkins pipelines</div></div>
+      <div class="kpi"><div class="num">99.95%</div><div class="lbl">Production uptime</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-title">Skills</div>
+    <h2 class="section-head">The toolbox</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Cloud &amp; Kubernetes</h3>
+        <div class="chips">
+          <span class="chip">AWS</span><span class="chip">Amazon EKS</span><span class="chip">Kubernetes</span>
+          <span class="chip">Helm</span><span class="chip">Karpenter</span><span class="chip">Argo CD</span>
+          <span class="chip">ALB Ingress</span><span class="chip">IRSA</span><span class="chip">VPC / Transit GW</span>
+          <span class="chip">MSK (Kafka)</span><span class="chip">Azure</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>CI/CD &amp; Build</h3>
+        <div class="chips">
+          <span class="chip">Jenkins (JCasC, Job DSL)</span><span class="chip">Shared Libraries</span>
+          <span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span>
+          <span class="chip">JFrog Artifactory</span><span class="chip">Maven</span><span class="chip">Gradle</span>
+          <span class="chip">npm / Yarn</span><span class="chip">Docker</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>IaC &amp; Automation</h3>
+        <div class="chips">
+          <span class="chip">Terraform</span><span class="chip">Terragrunt</span><span class="chip">Ansible</span>
+          <span class="chip">CloudFormation</span><span class="chip">Python</span><span class="chip">Groovy</span>
+          <span class="chip">Bash</span><span class="chip">YAML</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Observability &amp; Security</h3>
+        <div class="chips">
+          <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Loki</span>
+          <span class="chip">CloudWatch</span><span class="chip">Datadog</span><span class="chip">ELK</span>
+          <span class="chip">OpenTelemetry</span><span class="chip">Trivy</span>
+          <span class="chip">Secrets Manager</span><span class="chip">KMS</span><span class="chip">IAM / IRSA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Application Stacks Supported</h3>
+        <div class="chips">
+          <span class="chip">Java · Spring Boot</span><span class="chip">Node.js · Express</span>
+          <span class="chip">React / Next.js</span><span class="chip">Python services</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data &amp; Messaging</h3>
+        <div class="chips">
+          <span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+          <span class="chip">Redis / ElastiCache</span><span class="chip">Apache Kafka (MSK)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-title">Experience</div>
+    <h2 class="section-head">Where I’ve shipped</h2>
+
+    <article class="exp-item">
+      <div class="exp-head">
+        <h3>Avizva Solutions</h3>
+        <div class="meta">Gurgaon, India · Aug 2022 – Present</div>
+      </div>
+      <div class="exp-role">Senior DevOps Engineer — In-House Product</div>
+      <ul>
+        <li>Designed and operated <strong>production Amazon EKS clusters end-to-end</strong> — VPC CNI, IRSA, Karpenter autoscaling, ALB Ingress, ExternalDNS, Cert-Manager, upgrades and node-group lifecycle — for 60+ microservices at 99.95% uptime.</li>
+        <li>Built a complete <strong>EKS observability &amp; security stack</strong> with Prometheus, Grafana, Loki, CloudWatch Container Insights, Trivy image scanning and OPA/Gatekeeper policies; cut MTTD for incidents by ~45%.</li>
+        <li>Architected a reusable <strong>Jenkins SDK</strong> using JCasC + Job DSL with AWS Secrets Manager-driven config, cutting environment provisioning time by 70%.</li>
+        <li>Built a dynamic seed-job system that provisions and manages <strong>600+ Jenkins pipelines</strong> across 9 categories (MicroApps, APIs, Databases, Batch, QA, Infrastructure).</li>
+        <li>Delivered end-to-end <strong>Java / Spring Boot build &amp; deploy pipelines</strong> — Maven/Gradle builds, JFrog artifacts, Docker packaging, Helm deploy to EKS with blue/green and canary rollouts.</li>
+        <li>Owned the <strong>Node.js and React / Next.js frontend delivery path</strong> — npm/Yarn builds, Docker-based BFF services on EKS with HPA, static assets on S3 + CloudFront with cache invalidation automation.</li>
+        <li>Standardized CI/CD across <strong>15+ development teams</strong> via shared Jenkins Groovy libraries; rolled out <strong>GitOps with Argo CD</strong> for 40+ services.</li>
+      </ul>
+
+      <div class="exp-role" style="margin-top:14px;">DevOps Engineer — In-House Product</div>
+      <ul>
+        <li>Optimized AWS production infrastructure with CloudFront, Prometheus and Grafana — 50% lower latency, 35% better responsiveness.</li>
+        <li>Wrote reusable <strong>Terraform &amp; Ansible modules</strong> (VPC, EKS, RDS, MSK, IAM) to standardize dev/stage/prod environments and cut MTTR by 30%.</li>
+        <li>Hardened security with site-to-site VPN, managed secrets/key rotations in Secrets Manager &amp; KMS, and enforced least-privilege IAM / IRSA on EKS.</li>
+      </ul>
+
+      <div class="exp-role" style="margin-top:14px;">Associate Engineer — DevOps · Famulus (Client)</div>
+      <ul>
+        <li>Ran large-scale log management with ELK and managed MySQL / MongoDB databases across AWS environments.</li>
+        <li>Configured Datadog &amp; ELK monitoring in AWS, improving system reliability by 15% and integrating alerting with CI/CD.</li>
+        <li>Managed AWS networking — VPC design, Transit Gateway, peering and routing — across multiple AWS accounts.</li>
+      </ul>
+
+      <div class="exp-role" style="margin-top:14px;">Associate Trainee — DevOps</div>
+      <ul>
+        <li>Operated production Kubernetes clusters sustaining 100% uptime and improving scalability by 40%.</li>
+        <li>Built and maintained Jenkins CI/CD pipelines that increased deployment frequency by 40% for Java and Node.js services.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-title">Selected Projects</div>
+    <h2 class="section-head">Recent builds</h2>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="icon">☸️</div>
+        <h3>EKS Platform Blueprint</h3>
+        <p>Opinionated Terraform + Helm stack that provisions a production-ready EKS cluster with Karpenter, Argo CD, Prometheus/Grafana, Loki, Trivy and ALB ingress in a single apply.</p>
+        <div class="tags"><span>Terraform</span><span>EKS</span><span>Helm</span><span>Argo CD</span></div>
+      </div>
+      <div class="proj">
+        <div class="icon">⚙️</div>
+        <h3>Jenkins-on-EKS Accelerator</h3>
+        <p>JCasC + Job DSL reference repo that bootstraps a secure Jenkins controller with agents on EKS and pulls all credentials from AWS Secrets Manager.</p>
+        <div class="tags"><span>Jenkins</span><span>JCasC</span><span>Job DSL</span><span>AWS</span></div>
+      </div>
+      <div class="proj">
+        <div class="icon">🚀</div>
+        <h3>FE Delivery Pipeline</h3>
+        <p>GitHub Actions workflow for React / Next.js apps that builds, tests, pushes artifacts to S3, invalidates CloudFront and deploys a Node.js BFF to EKS via Helm.</p>
+        <div class="tags"><span>GitHub Actions</span><span>Next.js</span><span>Node.js</span><span>EKS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-title">Contact</div>
+    <h2 class="section-head">Let’s talk platforms</h2>
+    <div class="contact-card">
+      <div>
+        <h3>Want help shipping faster on AWS &amp; EKS?</h3>
+        <p>I’m open to Senior DevOps / Platform / SRE roles. Happy to chat.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" href="mailto:kanojiyark2530@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/riteek-kanojiya" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="Riteek_Kanojiya_Resume.pdf" download>Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Riteek Kanojiya · Built with vanilla HTML/CSS · Hosted free on GitHub Pages / Netlify / Vercel
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle (persists in memory only — no localStorage per Claude artifact rules is fine,
+  // but this file will be hosted on GitHub Pages where localStorage is OK. Using it here.)
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+  } catch (_) {}
+  btn.addEventListener('click', () => {
+    root.classList.toggle('light');
+    try { localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark'); } catch (_) {}
+  });
+</script>
+
+</body>
+</html>
