@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Riteek Kanojiya – Senior DevOps Engineer</title>
-  <meta name="description" content="Senior DevOps Engineer — AWS, Amazon EKS, Kubernetes, Terraform, Jenkins. Java build and deploy pipelines at scale." />
+  <meta name="description" content="Senior DevOps Engineer — AWS, Azure, Amazon EKS, Kubernetes, Terraform, Jenkins, Kafka, Prometheus. Platform SDKs and observability at scale." />
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,6 +65,10 @@
       background: transparent; color: var(--muted); border: 1px solid var(--card-border);
       padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px;
     }
+    @media (max-width: 820px) {
+      .nav-links a { display: none; }
+      .nav-links .theme-btn { display: inline-block; }
+    }
 
     header.hero { padding: 80px 0 40px; }
     .eyebrow {
@@ -79,7 +83,7 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .tagline { color: var(--muted); font-size: 18px; max-width: 720px; }
+    .tagline { color: var(--muted); font-size: 18px; max-width: 760px; }
     .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -93,7 +97,7 @@
     .section-title { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
     .section-head { font-size: clamp(24px, 3vw, 32px); margin: 6px 0 24px; letter-spacing: -0.01em; font-weight: 700; }
 
-    .about p { color: var(--muted); font-size: 17px; max-width: 820px; }
+    .about p { color: var(--muted); font-size: 17px; max-width: 840px; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
     .kpi { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; }
     .kpi .num { font-size: 26px; font-weight: 800; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -106,6 +110,14 @@
     .skill-card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); letter-spacing: .4px; text-transform: uppercase; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--chip); border: 1px solid var(--chip-border); color: var(--text); }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .proj-grid { grid-template-columns: 1fr; } }
+    .proj-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
+    .proj-card h3 { margin: 0 0 4px; font-size: 18px; }
+    .proj-card .kicker { color: var(--accent-2); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 10px; }
+    .proj-card p { color: var(--muted); margin: 0 0 14px; font-size: 15px; flex: 1; }
+    .proj-card .chips { margin-top: auto; }
 
     .exp-item { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px; margin-bottom: 14px; }
     .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline; }
@@ -138,6 +150,7 @@
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -148,9 +161,9 @@
 
 <header class="hero">
   <div class="container">
-    <span class="eyebrow"><span class="dot"></span> Open to Senior DevOps / Platform roles</span>
-    <h1>Hi, I’m <span class="grad">Riteek Kanojiya</span>.<br/>I build reliable EKS platforms &amp; CI/CD at scale.</h1>
-    <p class="tagline">Senior DevOps Engineer with 4 years architecting AWS infrastructure, Amazon EKS clusters, and Jenkins SDKs that ship Java (Spring Boot) services safely to production — 100+ microservices at 99.95% uptime.</p>
+    <span class="eyebrow"><span class="dot"></span> Open to Senior DevOps / Platform / SRE roles</span>
+    <h1>Hi, I’m <span class="grad">Riteek Kanojiya</span>.<br/>I build reliable Kubernetes platforms &amp; CI/CD at scale.</h1>
+    <p class="tagline">Senior DevOps Engineer with 4+ years architecting multi-cloud infrastructure on AWS and Azure — production EKS and AKS clusters, Terraform and Jenkins platform SDKs, Kafka and Elasticsearch operations, and an observability stack covering 100+ microservices at 99.95% uptime.</p>
     <div class="cta">
       <a class="btn primary" href="Riteek_Kanojiya_Resume.pdf" download>
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -176,10 +189,10 @@
   <div class="container">
     <div class="section-title">About</div>
     <h2 class="section-head">Platform engineer who likes sharp edges smoothed over</h2>
-    <p>I enjoy the slice of work where infrastructure, application delivery, and developer experience meet. At Avizva I architected a Jenkins SDK that now provisions 600+ pipelines across 15+ teams, built production Amazon EKS clusters end-to-end for 100+ microservices, and delivered Java (Spring Boot) build and deploy pipelines with Helm-based releases. I care about short feedback loops, self-serve platforms, and making on-call a boring shift.</p>
+    <p>I work at the slice where infrastructure, application delivery and developer experience meet. At Avizva I built two internal platform SDKs — a versioned Terraform module library published to Artifactory, and a JCasC + Job DSL system that provisions 600+ Jenkins pipelines for 15+ teams — alongside production EKS and AKS clusters serving 100+ microservices. I own the observability stack, run production Kafka and Elasticsearch, and lead incident response through to post-incident review. Lately I've been building LLM-assisted operational tooling to shorten time-to-context during live incidents. I care about short feedback loops, self-serve platforms, and making on-call a boring shift.</p>
     <div class="kpis">
-      <div class="kpi"><div class="num">4 yrs</div><div class="lbl">DevOps / Platform</div></div>
-      <div class="kpi"><div class="num">100+</div><div class="lbl">Microservices on EKS</div></div>
+      <div class="kpi"><div class="num">4+ yrs</div><div class="lbl">DevOps / Platform</div></div>
+      <div class="kpi"><div class="num">100+</div><div class="lbl">Microservices on EKS / AKS</div></div>
       <div class="kpi"><div class="num">600+</div><div class="lbl">Jenkins pipelines</div></div>
       <div class="kpi"><div class="num">99.95%</div><div class="lbl">Production uptime</div></div>
     </div>
@@ -195,48 +208,161 @@
         <h3>Cloud Platforms</h3>
         <div class="chips">
           <span class="chip">AWS</span><span class="chip">EKS</span><span class="chip">MSK</span>
-          <span class="chip">Lambda</span><span class="chip">EC2</span><span class="chip">VPC</span>
-          <span class="chip">Route53</span><span class="chip">CloudFront</span>
-          <span class="chip">Secrets Manager</span><span class="chip">IAM</span><span class="chip">Azure</span>
+          <span class="chip">Lambda</span><span class="chip">EC2</span><span class="chip">S3</span>
+          <span class="chip">RDS</span><span class="chip">VPC</span><span class="chip">Route53</span>
+          <span class="chip">Transit Gateway</span><span class="chip">Secrets Manager</span><span class="chip">KMS</span><span class="chip">IAM</span>
+          <span class="chip">Azure</span><span class="chip">AKS</span><span class="chip">Key Vault</span>
+          <span class="chip">Entra ID</span><span class="chip">Application Gateway</span><span class="chip">Private Endpoints</span>
         </div>
       </div>
       <div class="skill-card">
-        <h3>Container &amp; Orchestration</h3>
+        <h3>Containers &amp; Orchestration</h3>
         <div class="chips">
           <span class="chip">Kubernetes</span><span class="chip">Docker</span>
-          <span class="chip">Amazon EKS</span><span class="chip">ECS</span><span class="chip">Helm</span>
+          <span class="chip">Amazon EKS</span><span class="chip">Azure AKS</span><span class="chip">Helm</span>
+          <span class="chip">Cluster Autoscaler</span><span class="chip">HPA / VPA</span>
+          <span class="chip">Ingress Controllers</span><span class="chip">Cert-Manager</span><span class="chip">RBAC</span>
         </div>
       </div>
       <div class="skill-card">
-        <h3>Databases &amp; Messaging</h3>
+        <h3>Infrastructure as Code</h3>
         <div class="chips">
-          <span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span>
-          <span class="chip">Apache Kafka (AWS MSK)</span><span class="chip">ElasticSearch</span>
+          <span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">AWX</span>
+          <span class="chip">CloudFormation</span><span class="chip">Multi-region modules</span>
+          <span class="chip">Remote state</span><span class="chip">Drift management</span>
         </div>
       </div>
       <div class="skill-card">
         <h3>CI/CD &amp; Automation</h3>
         <div class="chips">
-          <span class="chip">Jenkins</span><span class="chip">GitLab CI</span>
-          <span class="chip">JFrog Artifactory</span><span class="chip">GitHub Actions</span>
-          <span class="chip">Groovy</span><span class="chip">Shell Scripting</span>
+          <span class="chip">Jenkins</span><span class="chip">JCasC</span><span class="chip">Job DSL</span>
+          <span class="chip">Shared Libraries</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span>
+          <span class="chip">JFrog Artifactory</span><span class="chip">Maven</span>
+          <span class="chip">Pipelines-as-code</span><span class="chip">Blue-green &amp; rolling deploys</span>
         </div>
       </div>
       <div class="skill-card">
-        <h3>Programming &amp; IaC</h3>
+        <h3>Observability &amp; SRE</h3>
+        <div class="chips">
+          <span class="chip">Prometheus</span><span class="chip">PromQL</span><span class="chip">Grafana</span>
+          <span class="chip">Loki</span><span class="chip">Elasticsearch / ELK</span><span class="chip">Kibana</span>
+          <span class="chip">Fluent Bit</span><span class="chip">OpenTelemetry</span><span class="chip">Datadog</span>
+          <span class="chip">Blackbox Exporter</span><span class="chip">kube-state-metrics</span>
+          <span class="chip">SLO / SLI</span><span class="chip">Incident response</span><span class="chip">RCA</span><span class="chip">Runbooks</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Databases &amp; Messaging</h3>
+        <div class="chips">
+          <span class="chip">Apache Kafka</span><span class="chip">AWS MSK</span><span class="chip">KRaft</span>
+          <span class="chip">Tiered storage</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span>
+          <span class="chip">Redis</span><span class="chip">Elasticsearch</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Programming &amp; Scripting</h3>
         <div class="chips">
           <span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Groovy</span>
-          <span class="chip">Linux Administration</span><span class="chip">Terraform</span>
+          <span class="chip">Go</span><span class="chip">SQL</span>
+          <span class="chip">REST APIs</span><span class="chip">Linux Administration</span>
         </div>
       </div>
       <div class="skill-card">
-        <h3>Monitoring &amp; Observability</h3>
+        <h3>AI / ML &amp; Tooling</h3>
         <div class="chips">
-          <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Loki</span>
-          <span class="chip">Container Insights</span><span class="chip">OpenTelemetry</span>
-          <span class="chip">kube-state-metrics</span><span class="chip">Blackbox Exporter</span><span class="chip">Datadog</span>
+          <span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Scikit-learn</span>
+          <span class="chip">LLM integration</span><span class="chip">RAG</span><span class="chip">Embeddings</span>
+          <span class="chip">Prompt engineering</span><span class="chip">MCP</span><span class="chip">FastAPI</span>
         </div>
       </div>
+      <div class="skill-card">
+        <h3>Security &amp; Networking</h3>
+        <div class="chips">
+          <span class="chip">IAM least-privilege</span><span class="chip">Kubernetes RBAC</span>
+          <span class="chip">Secrets management</span><span class="chip">Key rotation</span>
+          <span class="chip">TLS automation</span><span class="chip">Site-to-site VPN</span>
+          <span class="chip">VPC design</span><span class="chip">Security groups</span><span class="chip">Transit Gateway</span>
+          <span class="chip">Patch management</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Ways of Working</h3>
+        <div class="chips">
+          <span class="chip">Agile / Scrum</span><span class="chip">Code review</span>
+          <span class="chip">Design reviews</span><span class="chip">Technical documentation</span>
+          <span class="chip">On-call</span><span class="chip">Mentoring</span><span class="chip">Jira</span><span class="chip">Confluence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-title">Projects</div>
+    <h2 class="section-head">Platforms &amp; tools I've built</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="kicker">Internal Platform SDK</div>
+        <h3>Terraform Infrastructure SDK</h3>
+        <p>A modular, versioned multi-region Terraform module library published to JFrog Artifactory and consumed as a dependency by engineering teams. Handles semantic versioning and backward compatibility so teams upgrade safely. Cut provisioning time by 70% and eliminated configuration drift across environments.</p>
+        <div class="chips">
+          <span class="chip">Terraform</span><span class="chip">AWS</span><span class="chip">Azure</span>
+          <span class="chip">JFrog Artifactory</span><span class="chip">Module versioning</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="kicker">Internal Platform SDK</div>
+        <h3>Jenkins Pipelines-as-Code SDK</h3>
+        <p>A JCasC and Job DSL driven seed-job system that generates and manages 600+ pipelines from declarative config across 9 job categories — MicroApps, APIs, Databases, Batch, QA and Infrastructure. Gives 15+ teams self-service pipeline provisioning with zero manual Jenkins configuration, backed by shared Groovy libraries.</p>
+        <div class="chips">
+          <span class="chip">Jenkins</span><span class="chip">JCasC</span><span class="chip">Job DSL</span>
+          <span class="chip">Groovy</span><span class="chip">Shared Libraries</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="kicker">Observability</div>
+        <h3>Centralized Observability Platform</h3>
+        <p>A Kubernetes-native observability stack built on Prometheus, Grafana, Loki, Fluent Bit, Elasticsearch and OpenTelemetry — custom PromQL dashboards and SLO/SLI definitions for 100+ microservices. Paired with a developer-facing alert catalog mapping every production alert to its owner, severity and mitigation runbook. Cut MTTR by 30% and log storage cost by ~30%.</p>
+        <div class="chips">
+          <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Loki</span>
+          <span class="chip">PromQL</span><span class="chip">OpenTelemetry</span><span class="chip">SLO / SLI</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="kicker">AI-Assisted Ops</div>
+        <h3>Runbook Retrieval Assistant</h3>
+        <p>A Python service that indexes operational runbooks and the production alert catalog into a vector store and exposes a REST retrieval endpoint backed by an LLM — letting on-call engineers ask "what do I do when Kafka consumer lag spikes?" in natural language instead of grepping wiki pages. Automates the first pass of incident triage.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">RAG</span>
+          <span class="chip">Embeddings</span><span class="chip">Vector store</span><span class="chip">Prompt design</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="kicker">AI-Assisted Ops</div>
+        <h3>MCP Operational Tooling</h3>
+        <p>Model Context Protocol servers connecting an LLM assistant directly to Grafana, Prometheus, Jira and Notion — so production metrics, dashboards and tickets can be queried in natural language during triage. Cuts the time it takes to build context on an unfamiliar service mid-incident.</p>
+        <div class="chips">
+          <span class="chip">MCP</span><span class="chip">LLM integration</span><span class="chip">Grafana</span>
+          <span class="chip">Prometheus</span><span class="chip">Jira</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="kicker">Data Platform</div>
+        <h3>Production Kafka on AWS MSK</h3>
+        <p>Operating Apache Kafka across production and pre-production on AWS MSK — KRaft mode, tiered storage, topic and partition design, consumer lag monitoring and broker tuning — supporting event-driven communication across a 100+ microservice estate under sustained growth.</p>
+        <div class="chips">
+          <span class="chip">Apache Kafka</span><span class="chip">AWS MSK</span><span class="chip">KRaft</span>
+          <span class="chip">Tiered storage</span><span class="chip">Consumer lag monitoring</span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -254,32 +380,28 @@
 
       <div class="exp-role">Senior DevOps Engineer — In-House Product</div>
       <ul>
-        <li>Architected a reusable <strong>Jenkins SDK</strong> using Configuration as Code (JCasC) and Job DSL, enabling standardized Jenkins deployments across multiple clients with AWS Secrets Manager-driven configuration — cutting environment provisioning time by 70%.</li>
-        <li>Designed and operated <strong>production Amazon EKS clusters end-to-end</strong> — VPC CNI, ALB Ingress Controller, Route53, Cert-Manager, cluster upgrades and node-group lifecycle — for <strong>100+ microservices at 99.95% uptime</strong>.</li>
-        <li>Delivered end-to-end <strong>Java (Spring Boot) build &amp; deploy pipelines</strong> — Maven builds, JFrog Artifactory for artifacts, Docker image packaging and Helm-based deployment to EKS with rolling deployment.</li>
-        <li>Developed a dynamic <strong>seed job system</strong> that automatically provisions and manages 600+ Jenkins pipelines across 9 job categories (MicroApps, APIs, Databases, Batch, QA, Infrastructure), eliminating manual pipeline creation.</li>
-        <li>Built shared Jenkins libraries with reusable Groovy functions for common pipeline operations, standardizing CI/CD practices across <strong>15+ development teams</strong> and reducing code duplication by 50%.</li>
+        <li>Designed and operated <strong>production Kubernetes clusters on Amazon EKS and Azure AKS</strong> — VPC/Azure CNI, ALB and Application Gateway Ingress, Route53, Cert-Manager, Helm-based releases, cluster upgrades and node-group lifecycle — for <strong>100+ microservices at 99.95% uptime</strong> across multi-cloud environments.</li>
+        <li>Architected a modular multi-region <strong>Terraform Infrastructure SDK</strong> published to JFrog Artifactory and consumed as a versioned dependency by engineering teams — cutting provisioning time by <strong>70%</strong> and eliminating configuration drift.</li>
+        <li>Developed a dynamic <strong>seed job system</strong> that provisions and manages <strong>600+ Jenkins pipelines</strong> across 9 job categories (MicroApps, APIs, Databases, Batch, QA, Infrastructure), eliminating manual pipeline creation.</li>
+        <li>Built shared Jenkins libraries with reusable Groovy functions, standardizing CI/CD practice across <strong>15+ development teams</strong>.</li>
+        <li>Delivered end-to-end <strong>Java (Spring Boot) build &amp; deploy pipelines</strong> — Maven builds, JFrog Artifactory, Docker image packaging and Helm chart versioning for rolling deployments to EKS and AKS.</li>
+        <li>Architected a centralized <strong>observability platform</strong> on Kubernetes using Prometheus, Grafana, Loki, Fluent Bit, Elasticsearch and OpenTelemetry — custom PromQL dashboards and SLO/SLI definitions for 100+ microservices; automated log retention, cutting storage cost by <strong>~30%</strong>.</li>
+        <li>Operate <strong>production Apache Kafka on AWS MSK</strong> — KRaft mode, tiered storage, topic and partition design, consumer lag monitoring and broker tuning — alongside Elasticsearch and Redis.</li>
+        <li>Lead <strong>production incident response</strong> — triage under time pressure, separating symptom from cause, driving restoration, then owning post-incident review and folding findings back into runbooks and alerting.</li>
       </ul>
 
       <div class="exp-role" style="margin-top:14px;">Development Engineering — DevOps · In-House Product</div>
       <ul>
-        <li>Ensured 24/7 availability and high uptime of AWS production infrastructure across multiple environments — optimizing performance with CloudFront, Prometheus and Grafana for <strong>50% lower latency</strong> and 35% improved application responsiveness.</li>
-        <li>Automated infrastructure provisioning and configuration using <strong>Terraform and Ansible</strong>, writing reusable IaC to streamline deployments and reduce <strong>MTTR by 30%</strong>.</li>
-        <li>Hardened cloud security via site-to-site VPN, secrets and key rotations in AWS Secrets Manager / KMS, and least-privilege IAM roles across EKS workloads.</li>
-        <li>Developed automation scripts in Python and Shell, reducing manual operational tasks by 40% and integrating them into CI/CD pipelines.</li>
+        <li>Ensured 24/7 availability of AWS and Azure production infrastructure across multiple environments, implementing Prometheus, Grafana, Loki and Blackbox Exporter dashboards with SLO-based alerting wired into CI/CD — reducing <strong>MTTR by 30%</strong>.</li>
+        <li>Automated infrastructure provisioning across AWS and Azure using <strong>Terraform modules and Ansible</strong>, standardizing multi-region Kafka, EKS and AKS deployments.</li>
+        <li>Hardened multi-cloud security via site-to-site VPN, AWS Secrets Manager / KMS and Azure Key Vault rotation, TLS certificate automation on Application Gateway, and least-privilege IAM/RBAC across EKS and AKS workloads.</li>
+        <li>Developed automation scripts in <strong>Python and Shell</strong>, reducing manual operational tasks by <strong>40%</strong> and integrating them into CI/CD pipelines.</li>
       </ul>
 
       <div class="exp-role" style="margin-top:14px;">Associate Engineer — DevOps · Famulus (Client)</div>
       <ul>
-        <li>Configured and managed a complete monitoring and observability stack — <strong>Prometheus, Grafana, Loki, Container Insights, OpenTelemetry, kube-state-metrics, Blackbox Exporter and Datadog</strong> — in AWS, improving system reliability by 15% and integrating alerting with CI/CD pipelines.</li>
-        <li>Managed MySQL and MongoDB databases across AWS environments, ensuring high availability and query performance.</li>
-        <li>Managed AWS networking — VPC configurations and Transit Gateway — ensuring secure, efficient connectivity across multiple AWS accounts and environments.</li>
-      </ul>
-
-      <div class="exp-role" style="margin-top:14px;">Associate Trainee — DevOps</div>
-      <ul>
-        <li>Managed multiple production-grade Kubernetes clusters, implementing containerisation and orchestration to sustain <strong>100% uptime</strong> and improve scalability by 40%.</li>
-        <li>Developed, maintained, and improved CI/CD pipelines using Jenkins, increasing deployment frequency by 40% and optimising deployment processes.</li>
+        <li>Managed <strong>PostgreSQL, MongoDB and Redis</strong> across AWS environments — automating backups, Lambda-driven password rotation, and query performance tuning.</li>
+        <li>Managed AWS networking including <strong>VPC configuration and Transit Gateway</strong>, ensuring secure, efficient connectivity across multiple AWS accounts and environments.</li>
       </ul>
     </article>
   </div>
@@ -305,12 +427,13 @@
     <h2 class="section-head">Let’s talk platforms</h2>
     <div class="contact-card">
       <div>
-        <h3>Want help shipping faster on AWS &amp; EKS?</h3>
+        <h3>Want help shipping faster on AWS, Azure &amp; Kubernetes?</h3>
         <p>I’m open to Senior DevOps / Platform / SRE roles. Happy to chat.</p>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a class="btn primary" href="mailto:kanojiyark2530@gmail.com">Email</a>
         <a class="btn" href="https://www.linkedin.com/in/riteek-kanojiya-552098209" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/RiteekKanojiya" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="Riteek_Kanojiya_Resume.pdf" download>Resume</a>
       </div>
     </div>
@@ -319,7 +442,7 @@
 
 <footer>
   <div class="container">
-    © <span id="year"></span> Riteek Kanojiya · Built with vanilla HTML/CSS · Hosted free on GitHub Pages / Netlify / Vercel
+    © <span id="year"></span> Riteek Kanojiya · Built with vanilla HTML/CSS · Hosted on GitHub Pages
   </div>
 </footer>
 
